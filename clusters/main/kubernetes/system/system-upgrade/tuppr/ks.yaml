@@ -5,6 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1h
+  suspend: false
   path: clusters/main/kubernetes/system/system-upgrade/tuppr/app
   prune: true
   sourceRef:
