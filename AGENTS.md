@@ -44,8 +44,8 @@ cluster lives in `itconstruct/cluster` and is out of scope here.
 ## Environment (test cluster)
 
 - Talos Linux on ESXi, bootstrapped with TrueForge ClusterTool; GitOps with Flux.
-- Single control-plane node today (`k8s-control-1`). The v5 rehearsal targets
-  3 nodes.
+- Single control-plane node (`k8s-control-1`). The test cluster stays on one
+  node, including for the v5 rehearsal.
 - CNI is Cilium (`cniConfig: none`, kube-proxy replacement on).
 - Ingress is still ingress-nginx (`networking/nginx-external`,
   `networking/nginx-internal`) until the Envoy Gateway migration.
