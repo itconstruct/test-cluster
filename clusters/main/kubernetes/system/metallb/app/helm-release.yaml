@@ -24,3 +24,19 @@ spec:
   values:
     speaker:
       ignoreExcludeLB: true
+  # frr-k8s-statuscleaner uses hostNetwork with port 19443. On a single node a
+  # RollingUpdate can never place the new pod next to the old one, so every
+  # chart upgrade that touches it times out. Replace the pod instead.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: metallb-frr-k8s-statuscleaner
+            patch: |
+              - op: replace
+                path: /spec/strategy
+                value:
+                  type: Recreate
+                  # clears the defaulted rollingUpdate on the live object
+                  rollingUpdate: null
