@@ -13,84 +13,100 @@ spec:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
+  # Replicates https://github.com/plaintextpackets/netprobe_lite compose.yml in one pod.
+  # Bundled Prometheus/Grafana are left out: kube-prometheus-stack scrapes the
+  # presentation exporter through the ServiceMonitor below.
   values:
-    main:
-      repository: plaintextpackets/netprobe
-      #repository: ghcr.io/plaintextpackets/netprobe_lite
-      tag: 1.4.3
-      pullPolicy: IfNotPresent
+    image:
+      repository: docker.io/plaintextpackets/netprobe
+      tag: v1.4.0@sha256:139ed2dcb004324ef7a8d24bbfdd252bfba0012aa2b70575ca92cc38cd2afd56
+    gitImage:
+      repository: docker.io/alpine/git
+      tag: v2.56.1@sha256:af4922c521d27bb75cb34e3c88c763134fec1d454a8e1f857a17558f5ea52fb1
+    redisImage:
+      repository: docker.io/library/redis
+      tag: 8.8.6@sha256:4c1df8bc4bf4b321188be0ab5b81f80eaa8aa994ff74dd24a93f5d44303788cb
     service:
       main:
-        type: ClusterIP
         ports:
           main:
-            port: 3001
-            targetPort: 3000
-    ingress:
+            port: 5000
+    workload:
       main:
-        enabled: true
-        ingressClassName: internal
-        integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: domain-0-le-prod
-        hosts:
-          - host: netprobe.${DOMAIN_0}
-    credentials:
-      s3:
-        type: s3
-        url: "${S3URL}"
-        bucket: "${S3PREFIX}-netprobe"
-        accessKey: "${S3ID}"
-        secretKey: "${S3KEY}"
-        encrKey: "${S3KEY}"
+        podSpec:
+          initContainers:
+            clone:
+              enabled: true
+              type: init
+              imageSelector: gitImage
+              args:
+                - clone
+                - --depth=1
+                - --branch=v1.4.3
+                - https://github.com/plaintextpackets/netprobe_lite.git
+                - /netprobe_lite
+          containers:
+            main:
+              env:
+                MODULE: PRESENTATION
+                REDIS_URL: localhost
+            netprobe:
+              enabled: true
+              imageSelector: image
+              env:
+                MODULE: NETPROBE
+                REDIS_URL: localhost
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
+            speedtest:
+              enabled: true
+              imageSelector: image
+              env:
+                MODULE: SPEEDTEST
+                REDIS_URL: localhost
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
+            redis:
+              enabled: true
+              imageSelector: redisImage
+              args:
+                - /netprobe_lite/config/redis/redis.conf
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
     persistence:
-      grafana:
+      app:
         enabled: true
-        mountPath: /var/lib/grafana
-        targetSelector:
-          grafana:
-            grafana: {}
-      netprobe:
-        enabled: true
+        type: emptyDir
         mountPath: /netprobe_lite
-      prometheus:
+        targetSelectAll: true
+      redis-data:
         enabled: true
+        type: emptyDir
+        mountPath: /data
         targetSelector:
-          prometheus:
-            mountPath: /prometheus
-          prometheus_config:
-            mountPath: /etc/prometheus/prometheus.yml
-      redis:
-        enabled: true
-        mountPath: /etc/redis/redis.conf
-        targetSelector:
-          redis:
+          main:
             redis: {}
-    portal:
-      open:
-        enabled: true
-    securityContext:
-      container:
-        runAsUser: 0
-        runAsGroup: 0
-        readOnlyRootFilesystem: false
     metrics:
       main:
         enabled: true
-        type: "servicemonitor"
+        type: servicemonitor
         endpoints:
           - port: main
-            path: /prometheus
-            interval: 1h
-            scrapeTimeout: 60s
-        prometheusRule:
-          enabled: false
-    configmap:
-      dashboard:
-        enabled: true
-        labels:
-          grafana_dashboard: "1"
-        data:
-          netprobe.json: >-
-            {{ .Files.Get "netprobe.json" | indent 8 }}
+            path: /metrics
+            interval: 30s
+            scrapeTimeout: 25s
