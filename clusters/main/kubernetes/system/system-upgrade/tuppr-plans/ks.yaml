@@ -7,6 +7,7 @@ spec:
   dependsOn:
     - name: tuppr
   interval: 1h
+  suspend: false
   path: clusters/main/kubernetes/system/system-upgrade/tuppr-plans/app
   prune: true
   sourceRef:
