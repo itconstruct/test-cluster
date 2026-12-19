@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: bytestash
-      version: 3.10.1
+      version: 5.2.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -24,5 +24,9 @@ spec:
             certificateIssuer: domain-0-le-prod
         hosts:
           - host: bytestash.${DOMAIN_0}
-    env:
-      JWT_SECRET: "${BYTESTASH_JWT}"
+    # 5.2.0 reads JWT_SECRET from this secret (the env var is a secretKeyRef now,
+    # so a plain env override is silently ignored)
+    secret:
+      env-secrets:
+        data:
+          JWT_SECRET: "${BYTESTASH_JWT}"
