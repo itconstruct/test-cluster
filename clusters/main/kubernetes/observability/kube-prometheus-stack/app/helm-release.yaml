@@ -29,11 +29,13 @@ spec:
   uninstall:
     keepHistory: false
   values:
+    grafana:
+      enabled: false
+      forceDeployDashboards: true
+      forceDeployDatasources: true
     crds:
-      enabled: true
       upgradeJob:
         enabled: true
-        forceConflicts: true
     cleanPrometheusOperatorObjectNames: true
     alertmanager:
       enabled: false
@@ -44,8 +46,6 @@ spec:
     kubeProxy:
       enabled: false
     prometheus:
-      ingress:
-        enabled: false
       prometheusSpec:
         disableCompaction: true
         podMonitorSelectorNilUsesHelmValues: false
@@ -54,19 +54,16 @@ spec:
         scrapeConfigSelectorNilUsesHelmValues: false
         serviceMonitorSelectorNilUsesHelmValues: false
         enableAdminAPI: true
-        walCompression: true
         enableFeatures:
           - memory-snapshot-on-shutdown
         # Prometheus metrics retention time in PV
-        retention: 14d
+        retention: 90d
         retentionSize: 50GB
         # External labels to add to any time series or
         # alerts when communicating with external systems
         externalLabels:
           cluster: cluster_main
           env: prod
-        # High availability
-        replicas: 1
         resources:
           requests:
             cpu: 75m
@@ -79,12 +76,25 @@ spec:
         #       resources:
         #         requests:
         #           storage: 60Gi
-
+      ingress:
+        enabled: true
+        ingressClassName: internal
+        annotations:
+          cert-manager.io/cluster-issuer: domain-0-le-prod
+          cert-manager.io/private-key-rotation-policy: Always
+        hosts:
+          - prometheus.${DOMAIN_0}
+        paths:
+          - /
+        pathType: Prefix
+        tls:
+          - secretName: prometheus-general-tls
+            hosts:
+              - prometheus.${DOMAIN_0}
     prometheus-node-exporter:
       fullnameOverride: node-exporter
       prometheus:
         monitor:
-          enabled: true
           relabelings:
             - action: replace
               regex: (.*)
@@ -99,15 +109,9 @@ spec:
       #   - persistentvolumeclaims=[*]
       prometheus:
         monitor:
-          enabled: true
           relabelings:
             - action: replace
               regex: (.*)
               replacement: $1
               sourceLabels: ["__meta_kubernetes_pod_node_name"]
               targetLabel: kubernetes_node
-    grafana:
-      enabled: false
-      forceDeployDashboards: true
-      defaultDashboardsEnabled: true
-      forceDeployDatasources: true
