@@ -7,6 +7,7 @@ metadata:
   namespace: system-upgrade
 spec:
   interval: 1h
+  suspend: false
   chartRef:
     kind: OCIRepository
     name: tuppr
