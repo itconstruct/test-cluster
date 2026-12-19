@@ -31,6 +31,12 @@ spec:
         ports:
           main:
             port: 5000
+    securityContext:
+      pod:
+        # Lets the non-root containers ping without CAP_NET_RAW (a Kubernetes safe sysctl).
+        sysctls:
+          - name: net.ipv4.ping_group_range
+            value: "0 2147483647"
     workload:
       main:
         podSpec:
@@ -79,8 +85,6 @@ spec:
             redis:
               enabled: true
               imageSelector: redisImage
-              args:
-                - /netprobe_lite/config/redis/redis.conf
               probes:
                 liveness:
                   enabled: false
