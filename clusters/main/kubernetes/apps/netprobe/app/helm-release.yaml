@@ -25,7 +25,7 @@ spec:
       tag: v2.56.1@sha256:af4922c521d27bb75cb34e3c88c763134fec1d454a8e1f857a17558f5ea52fb1
     redisImage:
       repository: docker.io/library/redis
-      tag: 8.8.6@sha256:4c1df8bc4bf4b321188be0ab5b81f80eaa8aa994ff74dd24a93f5d44303788cb
+      tag: 8.12.2@sha256:62c8d5d2537830999698e495f87c9c7222bcd12ff36badb7daeb7e4f0bfa09e8
     service:
       main:
         ports:
