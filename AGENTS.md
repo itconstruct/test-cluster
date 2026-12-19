@@ -49,7 +49,8 @@ cluster lives in `itconstruct/cluster` and is out of scope here.
 - CNI is Cilium (`cniConfig: none`, kube-proxy replacement on).
 - Ingress is still ingress-nginx (`networking/nginx-external`,
   `networking/nginx-internal`) until the Envoy Gateway migration.
-- Workload apps: bytestash, cloudflared, netprobe, threadfin. No CNPG-backed apps.
+- Workload apps: bytestash, cloudflared, grafana, threadfin. Grafana is the only
+  CNPG-backed app (no backups on test).
 - Cluster CLI tools (`kubectl`, `flux`, `talosctl`, `helm`) run on the
   `devops-test` host, which is managed with Ansible.
 

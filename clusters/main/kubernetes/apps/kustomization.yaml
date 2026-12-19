@@ -3,6 +3,5 @@ kind: Kustomization
 resources:
   - threadfin/ks.yaml
   - bytestash/ks.yaml
-  - netprobe/ks.yaml
   - grafana/ks.yaml
   - cloudflared/ks.yaml
