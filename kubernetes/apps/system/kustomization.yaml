@@ -11,5 +11,4 @@ resources:
   - metallb-config/ks.yaml
   - openebs/ks.yaml
   - snapshot-controller/ks.yaml
-  - valkey-operator/ks.yaml
   - volsync/ks.yaml
