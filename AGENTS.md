@@ -19,8 +19,8 @@ cluster lives in `itconstruct/cluster` and is out of scope here.
 
    Not allowed by default: `apply`, `patch`, `edit`, `delete`, `scale`, `drain`,
    `cordon`, `exec`, `helm install/upgrade`, `talosctl apply-config/upgrade/reboot`.
-4. **Don't run `flux reconcile` after a merge.** Flux checks the repo once an
-   hour; there is no webhook. The owner can reconcile sooner if they want to.
+4. **Don't run `flux reconcile` after a merge.** The GitHub webhook
+   triggers it, and Flux also checks the repo once an hour.
    Watch progress with `flux get hr -A --watch` instead.
 5. **No real values or secrets** in the repo, docs, commit messages or PR text.
    Use example tokens such as `example.com`, `192.0.2.10`, `<CLOUDFLARE_TOKEN>`.
