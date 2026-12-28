@@ -6,8 +6,8 @@ installer:
   #   systemExtensions:
   #     officialExtensions:
   #       - siderolabs/iscsi-tools
-  #       - siderolabs/qemu-guest-agent
   #       - siderolabs/util-linux-tools
+  #       - siderolabs/vmtoolsd-guest-agent
   # These comments are documentation only. To change the image, register the
   # updated customization with Image Factory and replace the schematic ID below.
   # Existing nodes require an image upgrade; genconfig/apply alone is not enough.
