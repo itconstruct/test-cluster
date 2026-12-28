@@ -18,12 +18,10 @@ spec:
       watchPlugins: true
 
     # Sign-in needs a token: kubectl create token headlamp -n headlamp --duration=24h
-    # view can't read Secrets, but it can read HelmReleases, whose values include
-    # settings filled in from cluster-secrets. Don't turn on
-    # unsafeUseServiceAccountToken: it lets everyone in without a token.
+    # Off for one step: the role of an existing binding can't be changed, so the
+    # view binding has to go before the admin one is created.
     clusterRoleBinding:
-      create: true
-      clusterRoleName: view
+      create: false
 
     pluginsManager:
       enabled: true
