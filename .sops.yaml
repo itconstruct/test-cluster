@@ -1,13 +1,19 @@
-## Do not edit between this and DO NOT REMOVE
+stores:
+  yaml:
+    indent: 2
 creation_rules:
+  - path_regex: ^kubernetes/.*\.(secret|sops)\.ya?ml$
+    encrypted_regex: "^(data|stringData)$"
+    mac_only_encrypted: true
+    age: age12kf7uw73efwudhh9mpnzcad6vq8l7plkrma0rqtc9wfrjv9p7qmswpnqq9
+  - path_regex: ^talos/secrets\.sops\.ya?ml$
+    age: age12kf7uw73efwudhh9mpnzcad6vq8l7plkrma0rqtc9wfrjv9p7qmswpnqq9
+# Compatibility with previous version of clustertool:
   - path_regex: ^clusters.*kubernetes.*values.ya?ml$
+    encrypted_regex: "((?i)(displayname|email|pass|ca|id|bootstraptoken|secretboxencryptionsecret|secrets|password|cert|secret($|[^N])|key|token|^data$|^stringData))"
+    age: age12kf7uw73efwudhh9mpnzcad6vq8l7plkrma0rqtc9wfrjv9p7qmswpnqq9    
+  - path_regex: (^|/)clusterenv\.yaml$
     age: age12kf7uw73efwudhh9mpnzcad6vq8l7plkrma0rqtc9wfrjv9p7qmswpnqq9
-    encrypted_regex: "((?i)(displayname|email|pass|ca|id|bootstraptoken|secretboxencryptionsecret|secrets|secrets|password|cert|secret($|[^N])|key|token|^data$|^stringData))"
-  - path_regex: ^clusters.*kubernetes.*\.secret.ya?ml
-    age: age12kf7uw73efwudhh9mpnzcad6vq8l7plkrma0rqtc9wfrjv9p7qmswpnqq9
-    encrypted_regex: "((?i)(displayname|email|pass|ca|id|bootstraptoken|secretboxencryptionsecret|secrets|secrets|password|cert|secret($|[^N])|key|token|^data$|^stringData))"
-  - path_regex: clusterenv.yaml
-    age: age12kf7uw73efwudhh9mpnzcad6vq8l7plkrma0rqtc9wfrjv9p7qmswpnqq9
-  - path_regex: talsecret.yaml
-    age: age12kf7uw73efwudhh9mpnzcad6vq8l7plkrma0rqtc9wfrjv9p7qmswpnqq9
-## DO NOT REMOVE: Personal setting go under this line
+  - path_regex: (^|/)talsecret\.ya?ml$
+    age: age12kf7uw73efwudhh9mpnzcad6vq8l7plkrma0rqtc9wfrjv9p7qmswpnqq9    
+

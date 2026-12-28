@@ -1,0 +1,34 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: metallb
+  namespace: metallb
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: metallb
+      version: 0.16.2
+      sourceRef:
+        kind: HelmRepository
+        name: metallb
+        namespace: flux-system
+  values:
+    speaker:
+      ignoreExcludeLB: true
+  # frr-k8s-statuscleaner uses port 19443 on the node. On a single node the new
+  # pod can't start while the old one runs, so stop the old one first. Recreate
+  # doesn't work here: server-side apply can't clear the live rollingUpdate.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: metallb-frr-k8s-statuscleaner
+            patch: |
+              - op: add
+                path: /spec/strategy
+                value:
+                  rollingUpdate:
+                    maxSurge: 0
+                    maxUnavailable: 1
