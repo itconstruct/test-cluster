@@ -17,10 +17,8 @@ spec:
         namespace: flux-system
   values:
     crds:
-      enabled: true
       upgradeJob:
         enabled: true
-        forceConflicts: true
     cleanPrometheusOperatorObjectNames: true
     alertmanager:
       enabled: false
@@ -37,7 +35,6 @@ spec:
         ruleSelectorNilUsesHelmValues: false
         scrapeConfigSelectorNilUsesHelmValues: false
         serviceMonitorSelectorNilUsesHelmValues: false
-        walCompression: true
         enableFeatures:
           - memory-snapshot-on-shutdown
         # Prometheus metrics retention time in PV
@@ -48,8 +45,6 @@ spec:
         externalLabels:
           cluster: cluster_main
           env: test
-        # High availability
-        replicas: 1
         resources:
           requests:
             cpu: 75m
@@ -75,7 +70,6 @@ spec:
       fullnameOverride: node-exporter
       prometheus:
         monitor:
-          enabled: true
           relabelings:
             - action: replace
               regex: (.*)
@@ -90,7 +84,6 @@ spec:
       #   - persistentvolumeclaims=[*]
       prometheus:
         monitor:
-          enabled: true
           relabelings:
             - action: replace
               regex: (.*)
@@ -100,5 +93,4 @@ spec:
     grafana:
       enabled: false
       forceDeployDashboards: true
-      defaultDashboardsEnabled: true
       forceDeployDatasources: true
