@@ -128,15 +128,11 @@ spec:
                     crds: CreateReplace
                     strategy:
                       name: RetryOnFailure
-                  rollback:
-                    cleanupOnFail: true
                   upgrade:
                     cleanupOnFail: true
                     crds: CreateReplace
                     strategy:
-                      name: RemediateOnFailure
-                    remediation:
-                      retries: 2
+                      name: RetryOnFailure
               target:
                 group: helm.toolkit.fluxcd.io
                 kind: HelmRelease
