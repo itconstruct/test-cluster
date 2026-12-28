@@ -27,9 +27,7 @@ cluster lives in `itconstruct/cluster` and is out of scope here.
    Secrets are SOPS-encrypted; never commit a decrypted file.
 6. **Don't touch** `kubeconfig`, `talosconfig` or the SOPS age key, and don't
    print their contents.
-7. **Branch targets:** the live cluster follows `v5`, so changes go there. `main`
-   still holds the old version 4 files until cutover. Check which branch Flux
-   follows with `flux get sources git -A`.
+7. **Branch targets:** the live cluster follows `main`, so changes go there.
 
 ## Verifying a change
 
@@ -68,5 +66,4 @@ cluster lives in `itconstruct/cluster` and is out of scope here.
   Helm releases.
 - `kubernetes/repositories/` – Flux Helm and OCI repository sources.
 - `talos/` – Talos configuration for ClusterTool.
-- `.github/renovate.json5` – Renovate config. Renovate only opens PRs against
-  `main`, so check chart versions on `v5` by hand until cutover.
+- `.github/renovate.json5` – Renovate config.

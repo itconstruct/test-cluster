@@ -25,7 +25,7 @@ spec:
         interval: 1h
         kind: GitRepository
         url: ssh://git@github.com/itconstruct/test-cluster.git
-        ref: refs/heads/v5
+        ref: refs/heads/main
         path: kubernetes/flux-entry
         name: cluster 
         pullSecret: deploy-key          
