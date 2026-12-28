@@ -20,7 +20,7 @@ spec:
 apiVersion: notification.toolkit.fluxcd.io/v1
 kind: Alert
 metadata:
-  name: discord-kustomizations
+  name: discord-errors
   namespace: flux-system
 spec:
   providerRef:
@@ -28,6 +28,14 @@ spec:
   eventSeverity: error
   eventSources:
     - kind: Kustomization
+      name: "*"
+    - kind: GitRepository
+      name: "*"
+    - kind: HelmChart
+      name: "*"
+    - kind: HelmRepository
+      name: "*"
+    - kind: OCIRepository
       name: "*"
 ---
 apiVersion: notification.toolkit.fluxcd.io/v1
