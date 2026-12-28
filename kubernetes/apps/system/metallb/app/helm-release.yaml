@@ -16,9 +16,9 @@ spec:
   values:
     speaker:
       ignoreExcludeLB: true
-  # frr-k8s-statuscleaner uses hostNetwork with port 19443. On a single node a
-  # RollingUpdate can never place the new pod next to the old one, so every
-  # chart upgrade that touches it times out. Replace the pod instead.
+  # frr-k8s-statuscleaner uses port 19443 on the node. On a single node the new
+  # pod can't start while the old one runs, so stop the old one first. Recreate
+  # doesn't work here: server-side apply can't clear the live rollingUpdate.
   postRenderers:
     - kustomize:
         patches:
@@ -26,9 +26,9 @@ spec:
               kind: Deployment
               name: metallb-frr-k8s-statuscleaner
             patch: |
-              - op: replace
+              - op: add
                 path: /spec/strategy
                 value:
-                  type: Recreate
-                  # clears the defaulted rollingUpdate on the live object
-                  rollingUpdate: null
+                  rollingUpdate:
+                    maxSurge: 0
+                    maxUnavailable: 1
