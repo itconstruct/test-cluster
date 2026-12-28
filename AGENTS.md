@@ -60,6 +60,8 @@ cluster lives in `itconstruct/cluster` and is out of scope here.
 - `kubernetes/apps/` – Flux-managed apps, grouped by area (`flux-system`,
   `kube-system`, `networking`, `observability`, `other`, `system`). Each app has a
   `ks.yaml` and an `app/` folder.
+- `kubernetes/components/` – shared pieces apps include. A new app needs
+  `discord-alerts` in the `kustomization.yaml` that holds its `namespace.yaml`.
 - `kubernetes/config/` – `cluster-secrets`, the encrypted settings used as
   `${VARIABLE}` in the apps.
 - `kubernetes/flux-entry/` – where Flux starts, with the defaults shared by all
