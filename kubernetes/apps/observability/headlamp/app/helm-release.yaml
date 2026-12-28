@@ -18,10 +18,10 @@ spec:
       watchPlugins: true
 
     # Sign-in needs a token: kubectl create token headlamp -n headlamp --duration=24h
-    # Off for one step: the role of an existing binding can't be changed, so the
-    # view binding has to go before the admin one is created.
+    # A token gives full admin over the cluster (the chart's default role), so
+    # never turn on unsafeUseServiceAccountToken: it lets everyone in without one.
     clusterRoleBinding:
-      create: false
+      create: true
 
     pluginsManager:
       enabled: true
