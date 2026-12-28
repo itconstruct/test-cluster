@@ -47,7 +47,7 @@ spec:
         # alerts when communicating with external systems
         externalLabels:
           cluster: cluster_main
-          env: prod
+          env: test
         # High availability
         replicas: 1
         resources:
